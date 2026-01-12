@@ -1,24 +1,21 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-export async function transformToProfessionalPhoto(
-  base64Image: string,
-  style: string
+export async function transformToStartupProfessional(
+  base64Image: string
 ): Promise<string> {
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
   
-  // Extract just the base64 data without the prefix
   const base64Data = base64Image.split(',')[1];
   
+  // IT 스타트업 배경과 비즈니스 캐주얼 의상을 위한 구체적인 프롬프트
   const prompt = `
-    Transform this casual photo into a high-quality professional studio-style portrait suitable for a formal resume.
-    Requirements:
-    1. Professional Attire: Change the clothing to a ${style}.
-    2. Background: Replace the background with a clean, solid, neutral studio background (light grey or white).
-    3. Lighting: Apply professional studio lighting (soft-box style) with subtle shadows for depth.
-    4. Quality: Ensure the final output looks like a high-resolution photo taken at a professional photography studio.
-    5. Integrity: Maintain the person's facial features and identity accurately.
-    6. Framing: Head and shoulders shot, centered, with proper eye contact.
+    Portrait transformation of the person in the image.
+    1. Face Integrity: Keep the person's face, features, and identity EXACTLY the same as the original photo.
+    2. Background: Replace the background with a 'sophisticated, modern IT startup office'. Include elements like glass walls, warm indoor lighting, and a clean minimalist workspace with a slight depth-of-field blur (bokeh).
+    3. Outfit: Change the clothing to 'clean, high-end business casual'. Examples: a premium polo shirt, a stylish knit sweater, or a modern blazer over a simple tee.
+    4. Lighting: Apply natural, professional indoor lighting that matches the startup office environment.
+    5. Overall Style: High-resolution, professional photography, cinematic look, minimalist and hip aesthetic.
   `;
 
   try {
@@ -48,7 +45,7 @@ export async function transformToProfessionalPhoto(
     }
 
     if (!imageUrl) {
-      throw new Error("이미지를 생성하지 못했습니다. 다시 시도해 주세요.");
+      throw new Error("이미지를 생성하지 못했습니다.");
     }
 
     return imageUrl;
