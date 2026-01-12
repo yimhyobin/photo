@@ -1,0 +1,8 @@
+
+{
+  "name": "AI Professional Studio - Resume Photo Generator",
+  "description": "Transform your casual photos into professional, studio-quality resume portraits using advanced Gemini AI technology.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
